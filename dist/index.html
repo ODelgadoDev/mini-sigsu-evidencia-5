@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <title>Seguimiento de solicitudes | Mini SIGSU</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="gestor-solicitudes.js"></script>
+    <script defer src="observadores.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <img class="utch-logo" src="logo-utch.png" width="270" height="50" alt="Universidad Tecnológica de Chihuahua">
+        <p class="app-name">Mini SIGSU</p>
+        <p class="activity">Arquitecturas de Software <span>·</span> Evidencia 5</p>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="page-heading" aria-labelledby="heading">
+        <div>
+          <p class="eyebrow">Servicios universitarios</p>
+          <h1 id="heading">Seguimiento de solicitudes</h1>
+        </div>
+        <div class="folio-block">
+          <span>Folio de ejemplo</span>
+          <strong id="folio"></strong>
+        </div>
+      </section>
+
+      <noscript><p class="warning">Activa JavaScript en el navegador para ejecutar el prototipo.</p></noscript>
+      <p id="storage-note" class="warning" hidden>El navegador bloqueó el almacenamiento. Los cambios se guardan mientras la página permanezca abierta.</p>
+
+      <div class="dashboard">
+        <section class="card request-card" aria-labelledby="request-title">
+          <div class="card-heading">
+            <h2 id="request-title">Constancia de estudios</h2>
+            <span id="status" class="status" role="status"></span>
+          </div>
+          <dl class="details">
+            <div><dt>Solicitante</dt><dd id="student"></dd></div>
+            <div><dt>Área responsable</dt><dd id="area"></dd></div>
+          </dl>
+
+          <div class="progress">
+            <h3>Avance del trámite</h3>
+            <ol id="progress" class="steps"></ol>
+          </div>
+
+          <div class="actions">
+            <button id="advance" class="primary" type="button" disabled>Avanzar estado</button>
+            <button id="reset" class="secondary" type="button" disabled>Reiniciar demo</button>
+          </div>
+          <p id="error" class="error" role="alert" hidden></p>
+        </section>
+
+        <section class="card notices-card" aria-labelledby="notices-heading">
+          <div class="card-heading">
+            <h2 id="notices-heading">Avisos al estudiante</h2>
+            <span id="notice-count" class="notice-count" aria-hidden="true">0</span>
+          </div>
+          <p id="empty-notices" class="empty-notices">Los avisos aparecerán aquí conforme avance la solicitud.</p>
+          <ul id="notices" class="notices" aria-live="polite" aria-label="Avisos generados"></ul>
+        </section>
+
+        <section class="card history-card" aria-labelledby="history-heading">
+          <div class="card-heading">
+            <h2 id="history-heading">Historial de la solicitud</h2>
+          </div>
+          <ol id="history" class="history" aria-label="Cambios de estado, del más reciente al más antiguo"></ol>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

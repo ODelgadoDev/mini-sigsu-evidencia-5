@@ -1,0 +1,4 @@
+El prototipo parte del diagrama de clases Observer del caso de seguimiento de SIGSU (Evidencia 4, figura 3).
+GestorSolicitudes valida la transición y guarda el estado y el historial antes de emitir EstadoCambiado.
+PanelSeguimiento y AvisoEstudiante se suscriben al gestor mediante el contrato ObservadorEstado, con actualizar(evento).
+Al pasar SIGSU-104 a En atención, el primero actualiza el panel y el segundo genera el aviso visible en la página.
